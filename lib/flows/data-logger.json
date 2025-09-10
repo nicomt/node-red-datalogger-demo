@@ -1,0 +1,672 @@
+[
+    {
+        "id": "c1f0a1d5c2a1b001",
+        "type": "tab",
+        "label": "Minimal Logger",
+        "disabled": false,
+        "info": "Logs data periodically into SQLite"
+    },
+    {
+        "id": "87c01835626f746d",
+        "type": "subflow",
+        "name": "Latency \"Sensor\"",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 200,
+                "wires": [
+                    {
+                        "id": "db31b175c51bd347"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 860,
+                "y": 200,
+                "wires": [
+                    {
+                        "id": "a6db2123b4e8d6d1",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "0eb9ec473b46fa21",
+        "type": "group",
+        "z": "87c01835626f746d",
+        "name": "Latency \"Sensor\"",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "a9133da673c1c67e",
+            "db31b175c51bd347",
+            "a6db2123b4e8d6d1"
+        ],
+        "x": 174,
+        "y": 159,
+        "w": 592,
+        "h": 82
+    },
+    {
+        "id": "e6d32ad702d79e2a",
+        "type": "group",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Initialize Database",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "sqlite_insert",
+            "init_inject",
+            "0cb030e0a13d083a"
+        ],
+        "x": 64,
+        "y": 99,
+        "w": 652,
+        "h": 82
+    },
+    {
+        "id": "c1cf1803d27a9eaa",
+        "type": "group",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Data Collection",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "inject_interval",
+            "fa61865167bb63a4",
+            "4e63bdf36d4f5baf"
+        ],
+        "x": 64,
+        "y": 201,
+        "w": 492,
+        "h": 82
+    },
+    {
+        "id": "48c9d4deb508b3db",
+        "type": "group",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Save Telemetry To Database",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "27854aaec5654055",
+            "66095623c837f37a",
+            "a412d55077d03a66"
+        ],
+        "x": 64,
+        "y": 299,
+        "w": 482,
+        "h": 82
+    },
+    {
+        "id": "sqlite_db_conf",
+        "type": "sqlitedb",
+        "db": "/data/telemetry.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "0fe6943f8d5a3a0c",
+        "type": "ui-base",
+        "name": "UI",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "b72e752b1e41d806",
+        "type": "ui-theme",
+        "name": "Simple",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "2635f6c44a060971",
+        "type": "ui-page",
+        "name": "Home",
+        "ui": "0fe6943f8d5a3a0c",
+        "path": "/home",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "b72e752b1e41d806",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "604f8b49d3c35fc8",
+        "type": "ui-group",
+        "name": "Main",
+        "page": "2635f6c44a060971",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "a9133da673c1c67e",
+        "type": "http request",
+        "z": "87c01835626f746d",
+        "g": "0eb9ec473b46fa21",
+        "name": "",
+        "method": "HEAD",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://dns.google",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 450,
+        "y": 200,
+        "wires": [
+            [
+                "a6db2123b4e8d6d1"
+            ]
+        ]
+    },
+    {
+        "id": "db31b175c51bd347",
+        "type": "function",
+        "z": "87c01835626f746d",
+        "g": "0eb9ec473b46fa21",
+        "name": "Record Start",
+        "func": "msg.start = Date.now()\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 200,
+        "wires": [
+            [
+                "a9133da673c1c67e"
+            ]
+        ]
+    },
+    {
+        "id": "a6db2123b4e8d6d1",
+        "type": "function",
+        "z": "87c01835626f746d",
+        "g": "0eb9ec473b46fa21",
+        "name": "Compute Latency",
+        "func": "const timestamp = Date.now();\nconst latency = Date.now() - msg.start;\n\nmsg.topic = 'latency';\nmsg.payload = {\n    timestamp: Math.round(timestamp / 1000),\n    latency\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "27854aaec5654055",
+        "type": "template",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "48c9d4deb508b3db",
+        "name": "Insert SQL",
+        "field": "topic",
+        "fieldType": "msg",
+        "format": "sql",
+        "syntax": "mustache",
+        "template": "INSERT INTO latency_telemetry (timestamp, latency) VALUES ({{payload.timestamp}}, {{payload.latency}});",
+        "output": "str",
+        "x": 230,
+        "y": 340,
+        "wires": [
+            [
+                "66095623c837f37a"
+            ]
+        ]
+    },
+    {
+        "id": "7fd269b8fc1bb59f",
+        "type": "ui-chart",
+        "z": "c1f0a1d5c2a1b001",
+        "group": "604f8b49d3c35fc8",
+        "name": "Latency Chart",
+        "label": "Latency Over Time",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload.latency",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 240,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0dc0a6078cf648fe",
+        "type": "comment",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "",
+        "info": "Access the dashboard:\nhttp://localhost:1880/api/dashboard/main",
+        "x": 580,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "sqlite_insert",
+        "type": "sqlite",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "e6d32ad702d79e2a",
+        "mydb": "sqlite_db_conf",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 600,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "init_inject",
+        "type": "inject",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "e6d32ad702d79e2a",
+        "name": "Init",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "0cb030e0a13d083a"
+            ]
+        ]
+    },
+    {
+        "id": "0cb030e0a13d083a",
+        "type": "template",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "e6d32ad702d79e2a",
+        "name": "Create telemetry table",
+        "field": "topic",
+        "fieldType": "msg",
+        "format": "sql",
+        "syntax": "plain",
+        "template": "CREATE TABLE IF NOT EXISTS \nlatency_telemetry (\n    timestamp INTEGER PRIMARY KEY,\n    latency INTEGER NOT NULL\n);",
+        "output": "str",
+        "x": 350,
+        "y": 140,
+        "wires": [
+            [
+                "sqlite_insert"
+            ]
+        ]
+    },
+    {
+        "id": "66095623c837f37a",
+        "type": "sqlite",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "48c9d4deb508b3db",
+        "mydb": "sqlite_db_conf",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 430,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "inject_interval",
+        "type": "inject",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "c1cf1803d27a9eaa",
+        "name": "Every 30s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 242,
+        "wires": [
+            [
+                "fa61865167bb63a4"
+            ]
+        ]
+    },
+    {
+        "id": "fa61865167bb63a4",
+        "type": "subflow:87c01835626f746d",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "c1cf1803d27a9eaa",
+        "name": "",
+        "x": 370,
+        "y": 242,
+        "wires": [
+            [
+                "4e63bdf36d4f5baf"
+            ]
+        ]
+    },
+    {
+        "id": "4e63bdf36d4f5baf",
+        "type": "link out",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "c1cf1803d27a9eaa",
+        "name": "Telemetry out",
+        "mode": "link",
+        "links": [
+            "a412d55077d03a66",
+            "0d3a0eeeb75329ff"
+        ],
+        "x": 515,
+        "y": 242,
+        "wires": []
+    },
+    {
+        "id": "a412d55077d03a66",
+        "type": "link in",
+        "z": "c1f0a1d5c2a1b001",
+        "g": "48c9d4deb508b3db",
+        "name": "Telemetry in",
+        "links": [
+            "4e63bdf36d4f5baf"
+        ],
+        "x": 105,
+        "y": 340,
+        "wires": [
+            [
+                "27854aaec5654055"
+            ]
+        ]
+    },
+    {
+        "id": "0d3a0eeeb75329ff",
+        "type": "link in",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Telemetry in",
+        "links": [
+            "4e63bdf36d4f5baf"
+        ],
+        "x": 105,
+        "y": 560,
+        "wires": [
+            [
+                "7fd269b8fc1bb59f",
+                "bb34ca86cfba5b27"
+            ]
+        ]
+    },
+    {
+        "id": "1a588ab7e9e0d0ed",
+        "type": "ui-gauge",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Current Latancy",
+        "group": "604f8b49d3c35fc8",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "6",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "gauge",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ms",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "200",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 460,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bb34ca86cfba5b27",
+        "type": "change",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Extract Latency",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.latency",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 240,
+        "y": 540,
+        "wires": [
+            [
+                "1a588ab7e9e0d0ed"
+            ]
+        ]
+    },
+    {
+        "id": "17dc7c1941ef2ee7",
+        "type": "http in",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "",
+        "url": "/telemetry.db",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 440,
+        "wires": [
+            [
+                "86a7b5584374e0e2"
+            ]
+        ]
+    },
+    {
+        "id": "be979d99c66b9c6a",
+        "type": "http response",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Send database",
+        "statusCode": "",
+        "headers": {},
+        "x": 540,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "86a7b5584374e0e2",
+        "type": "file in",
+        "z": "c1f0a1d5c2a1b001",
+        "name": "Load database",
+        "filename": "/data/telemetry.db",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 360,
+        "y": 440,
+        "wires": [
+            [
+                "be979d99c66b9c6a"
+            ]
+        ]
+    },
+    {
+        "id": "dadba8dad086abac",
+        "type": "ui-markdown",
+        "z": "c1f0a1d5c2a1b001",
+        "group": "604f8b49d3c35fc8",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "content": "# Download Database\n[database](/api/telemetry.db)",
+        "className": "",
+        "x": 230,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    }
+]

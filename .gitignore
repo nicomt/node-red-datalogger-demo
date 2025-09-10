@@ -1,0 +1,12 @@
+node_modules/
+.data/
+.flow_cred*
+.flows_data*
+*.log
+*.backup
+npm-debug.log*
+# SQLite DB
+data/
+# Editor
+*.swp
+.DS_Store

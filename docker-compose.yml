@@ -1,0 +1,12 @@
+services:
+  data-logger:
+    build: .
+    container_name: node-red-data-logger
+    restart: unless-stopped
+    entrypoint: npm
+    command: run start
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - ./data:/data
+      - ./lib:/usr/src/node-red/lib

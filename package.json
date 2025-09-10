@@ -1,0 +1,16 @@
+{
+  "name": "node-red-data-logger-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simple Node-RED CPU temperature data logger using SQLite",
+  "license": "MIT",
+  "scripts": {
+    "start": "node-red -s settings.js"
+  },
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.26.0",
+    "node-red": "^4.1.0",
+    "node-red-node-sqlite": "^1.1.0",
+    "node-red-nodes": "^0.1.0"
+  }
+}
